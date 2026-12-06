@@ -16,9 +16,10 @@ import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-// SHA-256 of the shipped `entry.png`, computed when the image was finished.
-// If this does not match, the copy is refused instead of silently shipping
-// a different picture.
+// SHA-256 of the shipped `entry.png`, computed when the image was finished
+// and pinned here at build time. If this does not match, the copy is
+// refused instead of silently shipping a different picture — a changed
+// image must get a new recorded hash, never a skipped check.
 const EXPECTED_SHA256 =
   "0d84012bdd24ebe27309540ea4408da65b582c670c18b933ec2955818f02953e";
 
